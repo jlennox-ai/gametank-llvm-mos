@@ -32,7 +32,9 @@ using [llvm-mos](https://llvm-mos.org) for Windows and Linux.
 | `gt_read_pad1()` | The buttons held on pad 1 (`GT_BUTTON_UP`, `GT_BUTTON_A`, ...) |
 | `gt_fill_rect(x, y, width, height, color)` | Starts a blit filling a rectangle. Width and height are 1-127 |
 | `gt_clear_screen(color)` | Fills the whole framebuffer being drawn |
-| `gt_sprite_sheet_load(sheet, width, height, gram_x, gram_y)` | Copies color data into graphics RAM (a 256x256 page), across quadrants if it needs to |
+| `<NAME>_SHEET_LOAD(gram_x, gram_y)` | Loads a `tools/tile_palettes` sheet into graphics RAM, through `GT_SPRITE_SHEET_LOAD` |
+| `GT_SPRITE_SHEET_LOAD(sheet, gram_x, gram_y, width, height)` | Copies color data into graphics RAM (a 256x256 page), across quadrants if it needs to; checked at compile time |
+| `gt_sprite_sheet_load(sheet, gram_x, gram_y, width, height)` | The same, unchecked, for positions and sizes worked out at runtime |
 | `gt_sprite_draw(x, y, gram_x, gram_y, width, height)` | Starts a blit from graphics RAM to the framebuffer. |
 | `gt_wait_blit()` | Waits for the blit in progress |
 | `gt_show_frame()` | Waits for the frame's blits and the next vsync |

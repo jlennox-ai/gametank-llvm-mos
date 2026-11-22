@@ -40,13 +40,14 @@ Then, in C:
 ```c
 #include "tiles.h"
 
-gt_sprite_sheet_load(tiles_sheet, TILES_SHEET_WIDTH, TILES_SHEET_HEIGHT, 0, 0);  // once, at startup
+TILES_SHEET_LOAD(0, 0);  // once, at startup: into graphics RAM at 0,0
 gt_sprite_draw(x, y, TILES_X(TILES_SOLID), TILES_Y(TILES_PALETTE_RED), TILES_TILE_WIDTH, TILES_TILE_HEIGHT);
 ```
 
 A color the config doesn't list, or a shade pushed out of range by a palette, is an error that
 names the pixel. A tile can't be called `h`, `x`, `y`, `sheet_width`, `sheet_height`,
-`tile_width` or `tile_height`, or start with `palette_`: those names are taken in the header.
+`sheet_load`, `tile_width` or `tile_height`, or start with `palette_`: those names are taken in
+the header.
 
 #### Images already in GameTank colors
 
@@ -69,7 +70,7 @@ names, since the layout is yours:
 ```c
 #include "sprites.h"
 
-gt_sprite_sheet_load(sprites_sheet, SPRITES_SHEET_WIDTH, SPRITES_SHEET_HEIGHT, 0, 0);
+SPRITES_SHEET_LOAD(0, 0);
 gt_sprite_draw(x, y, 16, 32, 16, 16);  // the 16x16 pixels at 16,32 in the image
 ```
 

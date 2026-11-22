@@ -19,7 +19,6 @@
 #define DMA_GCARRY      0x10 // source coordinates carry across 16-pixel tiles
 #define DMA_CPU_TO_VRAM 0x20
 
-#define GRAM_PAGE_SIZE 256
 #define QUADRANT_SIZE 128
 #define QUADRANT_BIT  0x80 // in a graphics RAM coordinate
 #define QUADRANT_MASK 0x7F
@@ -71,11 +70,7 @@ static void load_within_quadrant(const uint8_t* sheet, uint8_t sheet_width, uint
 
 // The CPU sees one quadrant at a time, so a sheet crossing a quadrant's edge is copied a quadrant
 // at a time: it can cross at most one edge each way.
-void gt_sprite_sheet_load(const uint8_t* sheet, uint8_t width, uint8_t height, uint8_t gram_x, uint8_t gram_y) {
-    GT_ASSERT((width > 0) && (height > 0));
-    GT_ASSERT(gram_x + width <= GRAM_PAGE_SIZE);
-    GT_ASSERT(gram_y + height <= GRAM_PAGE_SIZE);
-
+void gt_sprite_sheet_load(const uint8_t* sheet, uint8_t gram_x, uint8_t gram_y, uint8_t width, uint8_t height) {
     uint8_t left_width = width;
     if ((gram_x & QUADRANT_MASK) + width > QUADRANT_SIZE) {
         left_width = QUADRANT_SIZE - (gram_x & QUADRANT_MASK);

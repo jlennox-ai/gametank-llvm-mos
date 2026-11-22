@@ -17,7 +17,7 @@ static void floor_draw(void) {
 
 int main(void) {
     // Into graphics RAM once, where every gt_sprite_draw copies from.
-    gt_sprite_sheet_load(tiles_sheet, TILES_SHEET_WIDTH, TILES_SHEET_HEIGHT, 0, 0);
+    TILES_SHEET_LOAD(0, 0);
 
     Player player = player_create();
     for (;;) {

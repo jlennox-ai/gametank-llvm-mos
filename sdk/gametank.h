@@ -64,13 +64,31 @@ void gt_show_frame(void);
 // Sprites (sprites.c), drawn from graphics RAM: 256x256 pixels, as four 128x128 quadrants.
 // Graphics RAM page 0 only: gt_init leaves it selected.
 
+#define GT_GRAM_PAGE_SIZE 256
+
 // Copies a sheet of colour bytes, width x height a row at a time (like tools/tile_palettes's
 // output), into graphics RAM with its top left corner at gram_x, gram_y. It must fit in the
 // 256x256 page; it can span quadrants. It waits for the blit in progress, and takes a while
 // (about 15 cycles a byte), so load sheets at startup.
-//   gt_sprite_sheet_load(tiles_sheet, TILES_SHEET_WIDTH, TILES_SHEET_HEIGHT, 0, 0);
-void gt_sprite_sheet_load(const unsigned char* sheet, unsigned char width, unsigned char height,
-    unsigned char gram_x, unsigned char gram_y);
+//
+// GT_SPRITE_SHEET_LOAD checks all that at compile time: sheet must be an array, and the rest
+// constants. Each tools/tile_palettes header wraps it as <NAME>_SHEET_LOAD(gram_x, gram_y).
+// gt_sprite_sheet_load doesn't check anything, so call it directly only for positions or sizes
+// worked out at runtime.
+//   TILES_SHEET_LOAD(0, 0);
+#define GT_SPRITE_SHEET_LOAD(sheet, gram_x, gram_y, width, height) \
+    do { \
+        _Static_assert(((width) > 0) && ((width) <= 255) && ((height) > 0) && ((height) <= 255), \
+            "sprite sheet width and height must be 1-255"); \
+        _Static_assert(sizeof(sheet) == (unsigned long)(width) * (height), \
+            "sprite sheet's size isn't width x height"); \
+        _Static_assert(((gram_x) + (width) <= GT_GRAM_PAGE_SIZE) && ((gram_y) + (height) <= GT_GRAM_PAGE_SIZE), \
+            "sprite sheet doesn't fit in the 256x256 graphics RAM page"); \
+        gt_sprite_sheet_load((sheet), (gram_x), (gram_y), (width), (height)); \
+    } while (0)
+
+void gt_sprite_sheet_load(const unsigned char* sheet, unsigned char gram_x, unsigned char gram_y,
+    unsigned char width, unsigned char height);
 
 // Starts a blit of the width x height pixels at gram_x, gram_y in graphics RAM to x, y in the
 // framebuffer being drawn. Colour 0 is transparent. Anything past the right or bottom edge is
