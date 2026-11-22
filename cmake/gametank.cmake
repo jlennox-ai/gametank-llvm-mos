@@ -109,6 +109,13 @@ endfunction()
 _gametank_fetch_llvm_mos()
 set(CMAKE_TOOLCHAIN_FILE "${CMAKE_CURRENT_LIST_DIR}/gametank-toolchain.cmake")
 
+# Colored warnings and errors. Ninja runs the compiler with its output piped, so it leaves color
+# out unless told to (-fcolor-diagnostics); Ninja takes it out again when its own output isn't a
+# terminal. Set CMAKE_COLOR_DIAGNOSTICS (or the environment variable) to OFF for none.
+if(NOT DEFINED CMAKE_COLOR_DIAGNOSTICS)
+  set(CMAKE_COLOR_DIAGNOSTICS ON)
+endif()
+
 function(gametank_add_rom name)
   # The emulator wants the debug files next to the image, and finds the sources from the folder
   # above it, so a build type has a build folder of its own: build/ and build-debug/, as the

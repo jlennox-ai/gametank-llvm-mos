@@ -23,6 +23,12 @@ set(CMAKE_RANLIB "${gametank_llvm_mos}/bin/llvm-ranlib${gametank_executable_suff
 # the link. Always -g: the debug files are written from the debug info.
 set(CMAKE_C_FLAGS_INIT "--config mos-common.cfg -mcpu=mosw65c02 -g")
 set(CMAKE_ASM_FLAGS_INIT "--config mos-common.cfg -mcpu=mosw65c02 -g")
+# On Windows, clang colors its messages through the console, which is lost when Ninja pipes its
+# output: -fansi-escape-codes writes the colors into the text instead (gametank.cmake turns them on).
+if(CMAKE_HOST_WIN32)
+  string(APPEND CMAKE_C_FLAGS_INIT " -fansi-escape-codes")
+  string(APPEND CMAKE_ASM_FLAGS_INIT " -fansi-escape-codes")
+endif()
 # The debug build: every function stays its own routine and the code follows the source closely,
 # and no static stack (functions' locals at fixed zero-page addresses the debug info doesn't
 # describe), so the emulator can show every variable. GT_DEBUG_BUILD turns on GT_DEBUG_FUNCTION
