@@ -47,3 +47,31 @@ gt_sprite_draw(x, y, TILES_X(TILES_SOLID), TILES_Y(TILES_PALETTE_RED), TILES_TIL
 A color the config doesn't list, or a shade pushed out of range by a palette, is an error that
 names the pixel. A tile can't be called `h`, `x`, `y`, `sheet_width`, `sheet_height`,
 `tile_width` or `tile_height`, or start with `palette_`: those names are taken in the header.
+
+#### Images already in GameTank colors
+
+A sheet that mixes hues in a tile, or isn't a single row of tiles, can't be described by
+palettes. Draw it in the GameTank's own colors instead, and give the config nothing but the
+image:
+
+```toml
+image = "sprites.png"
+```
+
+The image is converted as it is: any size, any layout. Every pixel must be fully transparent or
+exactly one of the GameTank's colors, as `tools/tile_palettes/src/gametank_palette.rs` lists
+them (the colors the previews are drawn in, so a preview is a place to pick them from). Any
+other color is an error that names the pixel and the nearest GameTank color.
+
+`sprites.toml` makes `sprites.h` with the sheet's size and its array, and no tile or palette
+names, since the layout is yours:
+
+```c
+#include "sprites.h"
+
+gt_sprite_sheet_load(sprites_sheet, SPRITES_SHEET_WIDTH, SPRITES_SHEET_HEIGHT, 0, 0);
+gt_sprite_draw(x, y, 16, 32, 16, 16);  // the 16x16 pixels at 16,32 in the image
+```
+
+A config has either all of `tile_width`, `tile_height`, `tiles`, `[colors]` and `[[palettes]]`,
+or none of them.
