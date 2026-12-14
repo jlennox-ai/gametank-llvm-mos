@@ -210,9 +210,6 @@ uint8_t clamp_add(uint8_t value, int8_t delta, uint8_t low, uint8_t high) {
 }
 ```
 
-<details>
-<summary>6502 output</summary>
-
 <table>
 <tr><th>cc65: 80 bytes, 321 cycles</th><th>llvm-mos: 61 bytes, 103 cycles</th></tr>
 <tr>
@@ -300,8 +297,6 @@ L09E4:  lda     __rc2
 </td>
 </tr>
 </table>
-
-</details>
 
 ### C language features
 
